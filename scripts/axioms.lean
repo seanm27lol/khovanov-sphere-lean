@@ -1,0 +1,4 @@
+import KhovanovSphere
+#print axioms KhovanovSphere.khovanovSphere
+#print axioms KhovanovSphere.sphere_faceCounts
+#print axioms KhovanovSphere.circle_not_simplyConnected

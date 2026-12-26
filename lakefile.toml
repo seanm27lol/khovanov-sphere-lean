@@ -1,0 +1,10 @@
+name = "khovanov-sphere"
+version = "0.1.0"
+defaultTargets = ["KhovanovSphere"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[lean_lib]]
+name = "KhovanovSphere"
