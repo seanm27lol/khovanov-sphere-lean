@@ -21,6 +21,11 @@ December 12, 2026 Lean proof, the one whose exoticness argument runs on Khovanov
   their Lean source. The homology classes of the seam circles, the framings and the bar pairings
   were compared with that source and agreed, but there is no formal proof of the identification.
 
+The [`bridge`](bridge/README.md) folder, a separate Lean project on top of OpenAI's files, narrows this
+down. OpenAI's definition leaves some gluing maps to the axiom of choice; the folder proves that the
+result is exotic for every choice, and that this triangulation is an exotic PL sphere *if* it triangulates
+one of those manifolds, granting a textbook smoothing theorem. That *if* is still open.
+
 Repeated attempts to simplify the triangulation to the 6-vertex sphere got stuck at 69 vertices.
 That is not evidence of exoticness: the Akbulut–Kirby spheres AK(2) and AK(3), which are known to be
 standard, got stuck in the same tests (at 28 and 32 vertices).
@@ -63,7 +68,7 @@ program that is proved correct in this repository.
 | Numbers of simplices | none; merge sort inside the kernel | `Faces.lean` |
 | Assembly and final statements | | `Certificate.lean`, `Main.lean` |
 
-The project uses core Lean only, without Mathlib. It has no `sorry`, no added axioms and no
+The main project uses core Lean only, without Mathlib. It has no `sorry`, no added axioms and no
 `native_decide`. The computations run in Lean's kernel (`decide +kernel`), and the final theorem
 depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -86,7 +91,8 @@ checker written in Rust.
 
 ## Where this could go
 
-- A formal proof that this triangulation is PL homeomorphic to OpenAI's `CappedManifold`.
+- A formal proof that this triangulation triangulates one of the manifolds that OpenAI's construction
+  gives (the hypothesis `h` in [`bridge`](bridge/README.md)).
 - A proof of exoticness that stays in the PL category and applies to this complex directly.
 
 ## Credits

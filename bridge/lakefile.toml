@@ -1,0 +1,13 @@
+name = "exotic-bridge"
+defaultTargets = ["Bridge"]
+
+# OpenAI's Lean files, fetched by setup.sh
+[[require]]
+name = "OAI"
+path = "openai"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "KhovanovSphere"
