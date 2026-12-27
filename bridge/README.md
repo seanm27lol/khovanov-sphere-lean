@@ -42,6 +42,18 @@ theorem khovanovSphere_exotic (smoothing : SmoothingTheorem)
       ¬ KhovanovSphere.IsSphere 4 KhovanovSphere.sphere
 ```
 
+**4. Cerf's theorem is not needed.** In 2 and 3, the smoothing theorem can be replaced by a weaker statement:
+in a smooth 4-manifold with a standard PL triangulation, every compact proper subset lies in an open copy of
+ℝ⁴. This works because OpenAI's argument really shows that a tube around a certain torus lies in no such copy.
+
+```lean
+theorem glued_exists_not_engulfed (C : Choices) :
+    ∃ T : Set (Glued C), IsCompact T ∧ T ≠ Set.univ ∧ ¬ Engulfed T
+```
+
+The weaker statement is still a hypothesis. [`ENGULFING.md`](ENGULFING.md) has a candidate proof of it, on
+paper and not yet reviewed.
+
 There is no `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`. The things
 that are granted appear as hypotheses, in plain sight.
 
@@ -53,7 +65,7 @@ that are granted appear as hypotheses, in plain sight.
   flips down to 69 vertices. The construction was done by hand and by computer, outside Lean.
 - **`SmoothingTheorem`**: a smooth closed 4-manifold with a smooth triangulation that is a PL sphere is
   diffeomorphic to the 4-sphere. (Munkres, Hirsch–Mazur; in this dimension the deep part is Cerf's
-  theorem Γ₄ = 0.)
+  theorem Γ₄ = 0.) By 4, `EngulfingTheorem` is enough.
 - **`TriangulationTheorem`**: every smooth closed 4-manifold has a finite smooth triangulation that is a
   combinatorial manifold. (Whitehead 1940. Only used in 2.)
 
@@ -90,7 +102,8 @@ the main project).
 | `Bridge/Choices.lean` | the picks in OpenAI's definition |
 | `Bridge/Abstract.lean`, `Bridge/EveryChoice.lean` | their proof, for every choice |
 | `Bridge/Tables.lean` | the integers behind the triangulation, compared with OpenAI's constants |
-| `Bridge/Main.lean` | the theorems above |
+| `Bridge/Main.lean` | theorems 1 to 3 |
+| `Bridge/Engulfing.lean` | theorem 4 |
 
 ## Build
 
@@ -121,7 +134,7 @@ project, including the 8,176 copies, and all but the last 94 of OpenAI's files w
 kernel. In those 94 the kernel needs far more memory than compiling does, so they were compiled with the
 kernel check switched off (`debug.skipKernelTC`).
 
-Then the four theorems above, and everything they rest on, were checked from the axioms up by `con-ron`,
+Then the theorems in 1 to 3, and everything they rest on, were checked from the axioms up by `con-ron`,
 a separate type checker that comes with Lean 4.37.1. It accepted all 353,514 declarations, those from the
 94 files included, in 14 minutes:
 
@@ -130,7 +143,16 @@ con-ron --olean --search-path=… --constant=Bridge.glued_exotic --constant=Brid
   --constant=Bridge.exists_exotic_PL_sphere --constant=Bridge.khovanovSphere_exotic Bridge.Main
 ```
 
+The same check was run on the theorems in `Bridge/Engulfing.lean`: 353,516 declarations, all accepted.
+
 An ordinary `lake build` runs Lean's kernel on every file.
+
+## Related work
+
+V. Faber and M. Murphy, [*An 83-vertex triangulation of the OpenAI Lean Exotic
+4-sphere*](https://arxiv.org/abs/2612.25448) (15 December 2026), triangulate OpenAI's other formally verified
+exotic 4-sphere, the one from monopoles, and show on paper that the result is an exotic PL sphere. That an
+exotic smooth 4-sphere gives an exotic PL one is classical.
 
 ## Credits
 

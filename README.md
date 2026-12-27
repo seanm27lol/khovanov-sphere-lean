@@ -25,6 +25,8 @@ The [`bridge`](bridge/README.md) folder, a separate Lean project on top of OpenA
 down. OpenAI's definition leaves some gluing maps to the axiom of choice; the folder proves that the
 result is exotic for every choice, and that this triangulation is an exotic PL sphere *if* it triangulates
 one of those manifolds, granting a textbook smoothing theorem. That *if* is still open.
+A note there also has a [candidate proof](bridge/ENGULFING.md), not yet reviewed, that would make the
+smoothing theorem unnecessary.
 
 Repeated attempts to simplify the triangulation to the 6-vertex sphere got stuck at 69 vertices.
 That is not evidence of exoticness: the Akbulut–Kirby spheres AK(2) and AK(3), which are known to be
